@@ -1,0 +1,11 @@
+/* Styles for SettingsPage. */
+.narrow {
+  width: 100%;
+  max-width: 760px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

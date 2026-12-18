@@ -1,0 +1,29 @@
+{
+  "questions":
+              {
+                "-1": ["This question is a test", "Test"],
+                "0": ["What is your full name?", "Name"],
+                "1": ["How old are you?", "Age"],
+                "2": ["Where did you go to school?", "Education"],
+                "dob": ["What is your date of birth?", "Age"],
+                "firstName": ["What is your first Name?", "Name"],
+                "lastName": ["What is your last Name?", "Name"],
+                "middleInitial": ["What is your middle initial?", "Name"],
+                "workAuthorized": ["Are you legally authorized to work in the United States?", "workAuthorized", "Eligibility"],
+                "needsSponsorship": ["Will you now or in the future require visa sponsorship?", "needsSponsorship", "Eligibility"],
+                "graduation": ["When do you graduate?", "graduation", "Education"],
+                "earliestStart": ["When can you start?", "earliestStart", "Logistics"],
+                "relocate": ["Are you willing to relocate?", "relocate", "Logistics"],
+                "locations": ["Where do you want to work?", "locations", "Logistics"],
+                "expectedPay": ["What are your salary expectations?", "expectedPay", "Pay"],
+                "familyEmployers": ["Do you have relatives employed at this company?", "familyEmployers", "Eligibility"],
+                "gender": ["Gender", "gender", "Self-ID"],
+                "hispanicLatino": ["Are you Hispanic/Latino?", "hispanicLatino", "Self-ID"],
+                "race": ["Please identify your race", "race", "Self-ID"],
+                "veteran": ["Veteran status", "veteran", "Self-ID"],
+                "disability": ["Disability status", "disability", "Self-ID"],
+                "phone": ["What is a good phone number to reach you?", "Number"],
+                "email": ["What is a good email to reach you?", "Email"]
+               
+              }
+}

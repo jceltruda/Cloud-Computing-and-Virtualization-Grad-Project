@@ -1,0 +1,7 @@
+# Local state, provider cache and tfvars hold secrets: never commit them.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+*.tfplan

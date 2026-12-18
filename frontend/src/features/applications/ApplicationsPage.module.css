@@ -1,0 +1,6 @@
+/* Styles for ApplicationsPage. */
+.page {
+  max-width: calc(1180px + 2 * var(--gutter));
+  width: 100%;
+  margin: 0 auto;
+}

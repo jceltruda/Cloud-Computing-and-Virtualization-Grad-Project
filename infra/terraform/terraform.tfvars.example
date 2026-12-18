@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars. The Clerk and Anthropic keys go in clerk.auto.tfvars and anthropic.auto.tfvars.
+api_image    = "jcelt/autoapply-api:0.1.2"
+worker_image = "jcelt/autoapply-worker:0.1.2"
+
+allowed_origins = "https://your-frontend.example.com,http://localhost:5173"
+alert_email     = "you@example.com"
+
+worker_min_tasks = 1 # one warm worker; 0 lets workers scale to zero

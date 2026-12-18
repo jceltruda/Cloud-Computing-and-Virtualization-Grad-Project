@@ -1,0 +1,63 @@
+# The distributed backend on one machine: Postgres, moto (fake S3 and SQS), the API and workers.
+#   docker compose up --build --scale worker=2    # API at http://localhost:8080/api
+# Clerk keys come from your shell or a .env file beside this one.
+x-aws: &aws
+  AWS_ENDPOINT_URL: http://moto:5000
+  AWS_ACCESS_KEY_ID: local
+  AWS_SECRET_ACCESS_KEY: local
+  AWS_REGION: us-east-1
+  DATABASE_URL: postgresql://autoapply:local@postgres:5432/autoapply
+  S3_BUCKET: autoapply-files
+  SQS_QUEUE_URL: http://moto:5000/000000000000/autoapply-jobs
+  WORKER_TOKEN: local-worker-token
+  ENABLE_TEST_POSTINGS: "true"
+  SUBMIT_REAL_FORM: "false"
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: autoapply
+      POSTGRES_PASSWORD: local
+      POSTGRES_DB: autoapply
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "autoapply"]
+      interval: 2s
+      retries: 30
+
+  moto:
+    image: motoserver/moto:5.1.4
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/moto-api/')"]
+      interval: 2s
+      retries: 30
+
+  aws-setup:
+    image: amazon/aws-cli:2.27.0
+    environment: *aws
+    depends_on:
+      moto: { condition: service_healthy }
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - aws s3 mb s3://autoapply-files &&
+        aws sqs create-queue --queue-name autoapply-jobs --attributes VisibilityTimeout=180
+
+  api:
+    build: { context: ., target: api }
+    environment:
+      <<: *aws
+      ALLOWED_ORIGINS: http://localhost:5173
+      CLERK_PUBLISHABLE_KEY: ${CLERK_PUBLISHABLE_KEY:-}
+      CLERK_SECRET_KEY: ${CLERK_SECRET_KEY:-}
+    ports: ["8080:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      aws-setup: { condition: service_completed_successfully }
+
+  worker:
+    build: { context: ., target: worker }
+    environment: *aws
+    shm_size: 512m
+    init: true
+    depends_on:
+      api: { condition: service_started }

@@ -1,0 +1,145 @@
+/* Styles for Button, IconButton, and LinkButton. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+
+.btn:hover {
+  background: var(--surface2);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.primary {
+  background: var(--ink-btn);
+  border-color: var(--ink-btn);
+  color: var(--ink-btn-fg);
+}
+
+.primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--ink-btn-fg);
+}
+
+.ghost {
+  border-color: transparent;
+  background: transparent;
+  font-weight: 600;
+}
+
+.danger {
+  color: var(--red-text);
+  border-color: var(--red-text);
+}
+
+.danger:hover {
+  background: var(--red-tint);
+  color: var(--red-text);
+}
+
+.dangerSolid {
+  background: var(--red-solid);
+  border-color: var(--red-solid);
+  color: var(--red-fg);
+}
+
+.dangerSolid:hover {
+  background: var(--red-solid);
+  color: var(--red-fg);
+  opacity: 0.9;
+}
+
+.sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.xs {
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+
+.grow {
+  flex: 1;
+}
+
+.btn:disabled,
+.btn:disabled:hover {
+  background: var(--surface2);
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--line2);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.iconBtn:hover {
+  border-color: var(--ink);
+}
+
+.plain {
+  border-color: transparent;
+}
+
+.plain:hover {
+  border-color: transparent;
+  background: var(--surface2);
+}
+
+.iconSm {
+  width: 32px;
+  height: 32px;
+  border-width: 1.3px;
+}
+
+.linkBtn {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--link);
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.linkBtn:hover {
+  text-decoration-thickness: 2px;
+}
+
+.linkSmall {
+  font-size: 14px;
+}

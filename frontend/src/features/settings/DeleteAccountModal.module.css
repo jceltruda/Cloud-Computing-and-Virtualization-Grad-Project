@@ -1,0 +1,25 @@
+/* Styles for DeleteAccountModal. */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ink2);
+  font-size: 14px;
+}
+
+.list li {
+  display: flex;
+  gap: 8px;
+}
+
+.list svg {
+  margin-top: 3px;
+  color: var(--red-text);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}

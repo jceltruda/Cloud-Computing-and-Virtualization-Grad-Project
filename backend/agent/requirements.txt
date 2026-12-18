@@ -1,0 +1,8 @@
+playwright
+websockets>=13
+anthropic
+python-dotenv
+
+# dev / test
+pytest
+pylint

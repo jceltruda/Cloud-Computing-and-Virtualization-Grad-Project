@@ -1,0 +1,10 @@
+/* Styles for ProfilePage. */
+.narrow {
+  width: 100%;
+  max-width: 760px;
+}
+
+/* The first section sits right under the title, so it drops its top rule. */
+.narrow + section {
+  border-top: none;
+}

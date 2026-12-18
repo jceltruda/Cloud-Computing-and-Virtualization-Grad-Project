@@ -1,0 +1,14 @@
+-r ../agent/requirements.txt
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart
+httpx
+pyjwt[crypto]>=2.8
+pypdf>=4
+python-docx
+psycopg[binary]>=3.2
+psycopg-pool>=3.2
+boto3>=1.35
+
+# dev / test
+moto[s3,sqs]>=5
