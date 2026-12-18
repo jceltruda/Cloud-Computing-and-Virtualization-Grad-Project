@@ -35,7 +35,7 @@ the baseline, `jcelt/autoapply:0.1.1`. There is no CI job for the images.
 
 ## 2. Create the Clerk application
 
-Sign-in uses its own Clerk application, separate from the Fly.io deployment on `main`:
+Sign-in uses a Clerk application:
 
 1. In the Clerk dashboard, create an application with Google as the only sign-in method (a
    development instance is enough).

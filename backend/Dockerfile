@@ -41,7 +41,7 @@ ENV AUTOAPPLY_ROLE=worker WORKER_PORT=8081 HEALTH_URL=http://127.0.0.1:8081/heal
 USER app
 EXPOSE 8081
 
-# The single-machine image (Fly and the benchmark baseline): everything in one container, data
+# The single-machine image (the single-VM baseline): everything in one container, data
 # on the /data volume. It stays last so a plain `docker build` picks it.
 FROM browser AS all
 COPY deploy/entrypoint.sh /entrypoint.sh
